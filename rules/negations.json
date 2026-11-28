@@ -1,0 +1,13 @@
+{
+  "id": "negation",
+  "enabled": false,
+  "_note": "Optional, soft color. Set enabled to true to turn it on.",
+  "color": "#6b7280",
+  "colorDark": "#9ca3af",
+  "label": { "en": "Negations", "zh": "否定", "pinyin": "fǒudìng" },
+  "words": [
+    { "word": "不", "en": "not" },
+    { "word": "没", "en": "not (did not / have not)" },
+    { "word": "没有", "en": "did not; does not have" }
+  ]
+}

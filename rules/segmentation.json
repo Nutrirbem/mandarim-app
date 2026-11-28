@@ -1,0 +1,84 @@
+{
+  "_help": "The browser splits sentences into words, but sometimes glues words together (你是, 我的, 我不是, 都是). 1) 'splitWords' lists glued pairs and how to split them. 2) If a word starts with one of 'splitPrefixes' and the rest is in 'splitRemainders' (or in 'splitWords'), it is split. Words in 'keepTogether' are never split.",
+  "splitWords": {
+    "都是": [
+      "都",
+      "是"
+    ],
+    "也是": [
+      "也",
+      "是"
+    ],
+    "就是": [
+      "就",
+      "是"
+    ],
+    "真是": [
+      "真",
+      "是"
+    ],
+    "才是": [
+      "才",
+      "是"
+    ],
+    "都不是": [
+      "都",
+      "不是"
+    ],
+    "也不是": [
+      "也",
+      "不是"
+    ],
+    "就不是": [
+      "就",
+      "不是"
+    ]
+  },
+  "splitPrefixes": [
+    "我们",
+    "你们",
+    "他们",
+    "她们",
+    "它们",
+    "我",
+    "你",
+    "您",
+    "他",
+    "她",
+    "它"
+  ],
+  "splitRemainders": [
+    "是",
+    "不是",
+    "的",
+    "也",
+    "都",
+    "很",
+    "就",
+    "还",
+    "在",
+    "正在",
+    "会",
+    "要",
+    "将",
+    "有",
+    "没有",
+    "没",
+    "不",
+    "吗",
+    "呢",
+    "了",
+    "过",
+    "着"
+  ],
+  "keepTogether": [
+    "你好",
+    "您好",
+    "他人",
+    "我们",
+    "你们",
+    "他们",
+    "她们",
+    "它们"
+  ]
+}

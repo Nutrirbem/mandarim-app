@@ -1,0 +1,20 @@
+{
+  "id": "pronoun",
+  "enabled": true,
+  "color": "#1f6feb",
+  "colorDark": "#58a6ff",
+  "label": { "en": "Personal pronouns", "zh": "人称代词", "pinyin": "rénchēng dàicí" },
+  "words": [
+    { "word": "我", "en": "I, me" },
+    { "word": "你", "en": "you" },
+    { "word": "您", "en": "you (polite)" },
+    { "word": "他", "en": "he, him" },
+    { "word": "她", "en": "she, her" },
+    { "word": "它", "en": "it" },
+    { "word": "我们", "en": "we, us" },
+    { "word": "你们", "en": "you (plural)" },
+    { "word": "他们", "en": "they (male or mixed)" },
+    { "word": "她们", "en": "they (female)" },
+    { "word": "它们", "en": "they (things, animals)" }
+  ]
+}

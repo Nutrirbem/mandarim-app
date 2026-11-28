@@ -1,0 +1,23 @@
+{
+  "name": "mandarim-app",
+  "version": "1.0.0",
+  "description": "Learn Mandarin by watching YouTube with synced, highlighted subtitles",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pinyin-pro": "^3.29.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}

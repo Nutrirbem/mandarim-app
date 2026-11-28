@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watch &amp; Learn Mandarin</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>字</text></svg>" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 data-t="appTitle"></h1>
+      <button id="langBtn" class="btn ghost" type="button"></button>
+    </header>
+
+    <main class="layout">
+      <details id="setup" class="card setup" open>
+        <summary data-t="setup"></summary>
+        <div class="row">
+          <label class="grow">
+            <span data-t="videoLink"></span>
+            <input id="urlInput" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          </label>
+          <button id="loadBtn" class="btn primary" type="button" data-t="loadVideo"></button>
+        </div>
+        <div class="row">
+          <span class="field-title" data-t="subtitles"></span>
+          <label class="btn">
+            <span data-t="openFile"></span>
+            <input id="fileInput" type="file" accept=".srt,.vtt,.txt,text/vtt,application/x-subrip,text/plain" hidden />
+          </label>
+          <button id="demoBtn" class="btn ghost" type="button" data-t="tryDemo"></button>
+        </div>
+        <textarea id="pasteBox" rows="4"></textarea>
+        <div class="row">
+          <button id="pasteBtn" class="btn" type="button" data-t="useText"></button>
+          <span id="status" class="status" role="status"></span>
+        </div>
+      </details>
+
+      <section class="stage">
+        <div id="video" class="video"><div class="video-empty">▶</div></div>
+        <div id="demoBar" class="demo-bar" hidden>
+          <span data-t="demoVideo"></span>
+          <button id="demoPlay" class="btn" type="button"></button>
+          <span id="demoTime" class="mono"></span>
+        </div>
+
+        <div class="card subtitle-card">
+          <div class="card-head">
+            <div class="legend" id="legend"></div>
+            <div class="toggles">
+              <label><input id="pinyinToggle" type="checkbox" checked /> <span data-t="showPinyin"></span></label>
+              <label><input id="englishToggle" type="checkbox" checked /> <span data-t="showEnglish"></span></label>
+            </div>
+          </div>
+          <div id="line" class="line" aria-live="polite"></div>
+          <div id="english" class="english"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

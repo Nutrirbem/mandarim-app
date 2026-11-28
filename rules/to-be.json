@@ -1,0 +1,11 @@
+{
+  "id": "toBe",
+  "enabled": true,
+  "color": "#c2410c",
+  "colorDark": "#fb923c",
+  "label": { "en": "Verb \"to be\"", "zh": "动词“是”", "pinyin": "dòngcí “shì”" },
+  "words": [
+    { "word": "是", "en": "to be (am / is / are)" },
+    { "word": "不是", "en": "is not, are not" }
+  ]
+}

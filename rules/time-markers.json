@@ -1,0 +1,18 @@
+{
+  "id": "time",
+  "enabled": false,
+  "_note": "Stage 2 will turn this on with smarter rules (在 and 要 have other meanings too).",
+  "color": "#15803d",
+  "colorDark": "#4ade80",
+  "label": { "en": "Time markers", "zh": "时间标记", "pinyin": "shíjiān biāojì" },
+  "words": [
+    { "word": "了", "en": "completed action (past)", "tense": "past" },
+    { "word": "过", "en": "past experience (have ever...)", "tense": "experience" },
+    { "word": "在", "en": "in progress (-ing)", "tense": "progressive" },
+    { "word": "正在", "en": "right now in progress (-ing)", "tense": "progressive" },
+    { "word": "着", "en": "ongoing state", "tense": "continuous" },
+    { "word": "会", "en": "will (future)", "tense": "future" },
+    { "word": "将", "en": "will, shall (future, formal)", "tense": "future" },
+    { "word": "要", "en": "going to (future)", "tense": "future" }
+  ]
+}
