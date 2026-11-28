@@ -154,3 +154,8 @@ textarea { margin-top: 10px; font-size: 0.95rem; }
 @media (max-width: 600px) {
   .word .hz, .punct { font-size: 2rem; }
 }
+
+.helper { margin-top: 12px; padding: 10px 14px; border: 1px dashed var(--border); border-radius: 10px; }
+.helper p { margin: 0 0 8px; }
+.helper ol { margin: 8px 0 0; padding-left: 22px; color: var(--muted); }
+.bookmarklet { cursor: grab; text-decoration: none; }

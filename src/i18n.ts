@@ -40,6 +40,28 @@ export const T = {
     zh: "这些字幕里没有中文。",
     py: "zhèxiē zìmù lǐ méiyǒu zhōngwén",
   },
+  helperIntro: {
+    en: "Easiest way to get Chinese subtitles: drag this button to your bookmarks bar (once).",
+    zh: "把这个按钮拖到书签栏（只需一次）。",
+    py: "bǎ zhège ànniǔ tuō dào shūqiānlán (zhǐ xū yí cì)",
+  },
+  helperButton: { en: "字 Send to Mandarin app", zh: "字 发送到应用", py: "fāsòng dào yìngyòng" },
+  helperStep1: {
+    en: "On YouTube, open the video and turn on the Chinese subtitles (CC button, choose Chinese).",
+    zh: "在 YouTube 打开视频，打开中文字幕。",
+    py: "zài YouTube dǎkāi shìpín, dǎkāi zhōngwén zìmù",
+  },
+  helperStep2: {
+    en: "Click the “字 Send to Mandarin app” bookmark.",
+    zh: "点击书签“字 发送到应用”。",
+    py: "diǎnjī shūqiān",
+  },
+  helperStep3: {
+    en: "The app opens in a new tab with the video and subtitles ready. Press play.",
+    zh: "应用会打开，视频和字幕都准备好了。",
+    py: "yìngyòng huì dǎkāi, shìpín hé zìmù dōu zhǔnbèi hǎo le",
+  },
+  received: { en: "Chinese subtitles received from YouTube:", zh: "已收到中文字幕：", py: "yǐ shōudào zhōngwén zìmù" },
   embedBlocked: {
     en: "This video can't be played outside YouTube. Please try another video.",
     zh: "这个视频不能在这里播放，请换一个。",

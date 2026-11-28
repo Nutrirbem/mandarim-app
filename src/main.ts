@@ -5,6 +5,7 @@ import { analyzeLine, type Word } from "./words";
 import { escapeHtml, label, plain, type TextKey, type UiLang } from "./i18n";
 import { createPlayer, extractVideoId, type VideoPlayer } from "./youtube";
 import { DEMO_LENGTH, DEMO_SUBTITLES } from "./demo";
+import { buildBookmarklet } from "./bookmarklet";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -234,11 +235,31 @@ $("langBtn").addEventListener("click", () => {
   applyLang();
 });
 
+// ---------- favorites button (bookmarklet) ----------
+const appUrl = window.location.origin + window.location.pathname;
+($("bookmarklet") as HTMLAnchorElement).href = buildBookmarklet(appUrl);
+$("bookmarklet").addEventListener("click", (e) => e.preventDefault()); // it only works from the bookmarks bar
+
+// Subtitles sent by the bookmarklet from a YouTube tab.
+window.addEventListener("message", (e: MessageEvent) => {
+  if (!/^https:\/\/(www\.|m\.)?youtube\.com$/.test(e.origin)) return;
+  const d = e.data as { type?: string; videoId?: string; text?: string };
+  if (d?.type !== "mandarim-subs" || typeof d.text !== "string" || typeof d.videoId !== "string") return;
+  (e.source as Window | null)?.postMessage("mandarim-ok", e.origin);
+  const id = extractVideoId(d.videoId);
+  if (!id || !useSubtitles(d.text)) return;
+  if (cues.length && countChinese(cues) > 0) setStatus("received", String(cues.length));
+  ($("urlInput") as HTMLInputElement).value = `https://www.youtube.com/watch?v=${id}`;
+  if (store.get("video") !== id || !player) loadVideo(id);
+  ($("setup") as HTMLDetailsElement).open = false;
+});
+
 // ---------- start ----------
 applyLang();
 const savedSubs = store.get("subs");
 if (savedSubs) useSubtitles(savedSubs, false);
-const savedVideo = store.get("video");
+const linkVideo = extractVideoId(new URLSearchParams(window.location.search).get("v") ?? "");
+const savedVideo = linkVideo ?? store.get("video");
 if (savedVideo) {
   ($("urlInput") as HTMLInputElement).value = `https://www.youtube.com/watch?v=${savedVideo}`;
   loadVideo(savedVideo);
