@@ -7,6 +7,7 @@ Aprenda mandarim assistindo a vídeos do YouTube. Enquanto o vídeo toca, a lege
 1. Abra o site do app.
 2. Cole o link do vídeo do YouTube e clique em **Load video**.
 3. Carregue a legenda em chinês de um destes jeitos:
+   - **Botão de favoritos (o mais fácil)**: arraste o botão vermelho **字 Send to Mandarin app** do app para a barra de favoritos (uma vez só). No YouTube, ligue a legenda em chinês no botão CC, espere 2 segundos e clique no favorito. O app abre com o vídeo e a legenda prontos. O botão usa um recurso interno do YouTube, então pode parar de funcionar se o YouTube mudar. Nesse caso, use os jeitos abaixo.
    - **Abrir arquivo** `.srt` ou `.vtt`; ou
    - **Copiar a transcrição do YouTube**: no YouTube, abaixo do vídeo, clique em "...mais" e depois em **Mostrar transcrição**. Escolha a legenda em chinês, selecione todo o texto do painel, copie (Ctrl+C), cole na caixa do app (Ctrl+V) e clique em **Use this text**.
 4. Dê play. A legenda acompanha a fala.
