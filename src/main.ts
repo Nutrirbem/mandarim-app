@@ -1,6 +1,6 @@
 import "./style.css";
 import { activeCategories } from "./rules";
-import { findCueIndex, parseSubtitles, type Cue } from "./subtitles";
+import { countChinese, findCueIndex, parseSubtitles, type Cue } from "./subtitles";
 import { analyzeLine, type Word } from "./words";
 import { escapeHtml, label, plain, type TextKey, type UiLang } from "./i18n";
 import { createPlayer, extractVideoId, type VideoPlayer } from "./youtube";
@@ -54,6 +54,7 @@ function applyLang() {
   renderDemoButton();
   if (lastStatus) setStatus(lastStatus.key, lastStatus.extra);
   if (cues.length === 0) showMessage("noSubs");
+  else if (countChinese(cues) === 0) showMessage("noChinese");
 }
 
 function setStatus(key: TextKey, extra = "") {
@@ -114,7 +115,7 @@ function renderLine(index: number) {
 
 // The heartbeat: 10 times per second, ask the player for the time and show the matching line.
 function tick() {
-  if (!clock || cues.length === 0) return;
+  if (!clock || cues.length === 0 || countChinese(cues) === 0) return;
   const t = clock.getTime();
   const idx = findCueIndex(cues, t);
   if (idx !== currentIndex) {
@@ -139,8 +140,13 @@ function useSubtitles(text: string, save = true): boolean {
   analyzed = new Map();
   currentIndex = -2;
   if (save) store.set("subs", text);
-  setStatus("loaded", String(cues.length));
-  showMessage("waiting");
+  if (countChinese(cues) === 0) {
+    setStatus("noChinese");
+    showMessage("noChinese");
+  } else {
+    setStatus("loaded", String(cues.length));
+    showMessage("waiting");
+  }
   return true;
 }
 

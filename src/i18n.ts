@@ -35,6 +35,11 @@ export const T = {
     zh: "没有找到带时间的字幕。",
     py: "méiyǒu zhǎodào dài shíjiān de zìmù",
   },
+  noChinese: {
+    en: "These subtitles have no Chinese text (they look English). Colors and pinyin need Chinese subtitles.",
+    zh: "这些字幕里没有中文。",
+    py: "zhèxiē zìmù lǐ méiyǒu zhōngwén",
+  },
   embedBlocked: {
     en: "This video can't be played outside YouTube. Please try another video.",
     zh: "这个视频不能在这里播放，请换一个。",

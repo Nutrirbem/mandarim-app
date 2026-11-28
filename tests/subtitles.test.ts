@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findCueIndex, parseSubtitles, parseTimestamp } from "../src/subtitles";
+import { countChinese, findCueIndex, parseSubtitles, parseTimestamp } from "../src/subtitles";
 
 describe("timestamps", () => {
   it("reads SRT, VTT and transcript formats", () => {
@@ -61,8 +61,20 @@ I am a student.
     expect(cues.map((c) => c.zh)).toEqual(["我是学生", "你呢"]);
   });
 
+  it("ignores Portuguese screen-reader text like '1 minuto e 21 segundos'", () => {
+    const cues = parseSubtitles("1:21\n1 minuto e 21 segundos\n我是学生\n7:00\n7 minutos\n你呢");
+    expect(cues.map((c) => [c.zh, c.en])).toEqual([["我是学生", ""], ["你呢", ""]]);
+  });
+
   it("complains when there is nothing with times", () => {
     expect(() => parseSubtitles("我是学生")).toThrow("NO_CUES");
+  });
+});
+
+describe("countChinese", () => {
+  it("tells English-only subtitles apart", () => {
+    expect(countChinese(parseSubtitles("0:01\nHello\n0:03\nBye"))).toBe(0);
+    expect(countChinese(parseSubtitles("0:01\n你好\n0:03\nBye"))).toBe(1);
   });
 });
 

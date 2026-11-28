@@ -62,7 +62,8 @@ export function parseTimedBlocks(text: string): Cue[] {
 }
 
 // YouTube's transcript sometimes adds screen-reader text like "1 second" or "2 minutes, 5 seconds".
-const SPOKEN_TIME = /^\s*\d+\s*(seconds?|minutes?|hours?|segundos?|minutos?|horas?|秒|分钟|小时)(\s*,?\s*\d+\s*(seconds?|minutes?|hours?|segundos?|minutos?|horas?|秒|分钟|小时))*\s*$/i;
+const UNIT = String.raw`(?:seconds?|minutes?|hours?|segundos?|minutos?|horas?|秒|分钟|小时)`;
+const SPOKEN_TIME = new RegExp(String.raw`^\s*\d+\s*${UNIT}(?:\s*(?:,|and|e|y)?\s*\d+\s*${UNIT})*\s*$`, "i");
 
 const TS_ONLY = /^\s*((?:\d+:)?\d{1,2}:\d{2})\s*$/;
 const TS_PREFIX = /^\s*((?:\d+:)?\d{1,2}:\d{2})\s+(.+)$/;
@@ -93,6 +94,11 @@ export function parseTranscript(text: string): Cue[] {
     if (zh || en) cues.push({ start: r.start, end, zh, en });
   });
   return cues;
+}
+
+/** How many lines have Chinese text (0 means the user loaded e.g. English subtitles by mistake). */
+export function countChinese(cues: Cue[]): number {
+  return cues.filter((c) => c.zh.length > 0).length;
 }
 
 /** Detects the format and parses. Throws a friendly error code if nothing is found. */
