@@ -12,28 +12,47 @@ export interface Word {
 
 const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
 
-/** Splits glued tokens like 你是 -> 你 + 是, following rules/segmentation.json. */
-export function refineToken(token: string, rules: SegmentationRules = SEGMENTATION): string[] {
-  if (rules.keepTogether.includes(token)) return [token];
-  const fixed = rules.splitWords[token];
-  if (fixed) return fixed;
-  // Longest prefix first, so 我们是 -> 我们 + 是 (not 我 + 们是).
-  const prefixes = [...rules.splitPrefixes].sort((a, b) => b.length - a.length);
-  for (const p of prefixes) {
-    if (token.length > p.length && token.startsWith(p)) {
-      const rest = token.slice(p.length);
-      if (rules.splitRemainders.includes(rest)) return [p, rest];
-      if (rules.splitWords[rest]) return [p, ...rules.splitWords[rest]];
+/**
+ * Cuts highlighted words out of glued tokens: 我想 -> 我 + 想, 那是 -> 那 + 是, 我爱你 -> 我 + 爱 + 你.
+ * Tokens in rules/segmentation.json "keepTogether" (你好, 但是, 其他...) are left alone.
+ */
+export function refineToken(
+  token: string,
+  highlightWords: string[],
+  rules: SegmentationRules = SEGMENTATION,
+): string[] {
+  if (highlightWords.includes(token) || rules.keepTogether.includes(token)) return [token];
+  const words = [...highlightWords].sort((a, b) => b.length - a.length); // longest first: 我们 before 我
+  const chars = Array.from(token);
+  const out: string[] = [];
+  let rest = "";
+  for (let i = 0; i < chars.length; ) {
+    const tail = chars.slice(i).join("");
+    const hit = words.find((w) => tail.startsWith(w));
+    if (hit) {
+      if (rest) out.push(rest);
+      rest = "";
+      out.push(hit);
+      i += Array.from(hit).length;
+    } else {
+      rest += chars[i];
+      i++;
     }
   }
-  return [token];
+  if (rest) out.push(rest);
+  return out;
 }
 
 /** Breaks a line into words (not single characters). Keeps punctuation and spaces as their own pieces. */
-export function splitWords(line: string, rules: SegmentationRules = SEGMENTATION): string[] {
+export function splitWords(
+  line: string,
+  categories: Category[] = activeCategories(),
+  rules: SegmentationRules = SEGMENTATION,
+): string[] {
+  const highlightWords = categories.flatMap((c) => c.words.map((w) => w.word));
   const out: string[] = [];
   for (const s of segmenter.segment(line)) {
-    if (s.isWordLike && hasChinese(s.segment)) out.push(...refineToken(s.segment, rules));
+    if (s.isWordLike && hasChinese(s.segment)) out.push(...refineToken(s.segment, highlightWords, rules));
     else out.push(s.segment);
   }
   return out;
@@ -41,7 +60,7 @@ export function splitWords(line: string, rules: SegmentationRules = SEGMENTATION
 
 /** Turns a subtitle line into words with pinyin (tone marks) and highlight category. */
 export function analyzeLine(line: string, categories: Category[] = activeCategories()): Word[] {
-  const pieces = splitWords(line);
+  const pieces = splitWords(line, categories);
   // Pinyin for the whole line at once, so polyphonic characters (了, 着, 还...) use context.
   const chars = Array.from(line);
   const py = pinyin(line, { type: "array", toneType: "symbol" });

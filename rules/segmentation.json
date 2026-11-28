@@ -1,84 +1,41 @@
 {
-  "_help": "The browser splits sentences into words, but sometimes glues words together (你是, 我的, 我不是, 都是). 1) 'splitWords' lists glued pairs and how to split them. 2) If a word starts with one of 'splitPrefixes' and the rest is in 'splitRemainders' (or in 'splitWords'), it is split. Words in 'keepTogether' are never split.",
-  "splitWords": {
-    "都是": [
-      "都",
-      "是"
-    ],
-    "也是": [
-      "也",
-      "是"
-    ],
-    "就是": [
-      "就",
-      "是"
-    ],
-    "真是": [
-      "真",
-      "是"
-    ],
-    "才是": [
-      "才",
-      "是"
-    ],
-    "都不是": [
-      "都",
-      "不是"
-    ],
-    "也不是": [
-      "也",
-      "不是"
-    ],
-    "就不是": [
-      "就",
-      "不是"
-    ]
-  },
-  "splitPrefixes": [
-    "我们",
-    "你们",
-    "他们",
-    "她们",
-    "它们",
-    "我",
-    "你",
-    "您",
-    "他",
-    "她",
-    "它"
-  ],
-  "splitRemainders": [
-    "是",
-    "不是",
-    "的",
-    "也",
-    "都",
-    "很",
-    "就",
-    "还",
-    "在",
-    "正在",
-    "会",
-    "要",
-    "将",
-    "有",
-    "没有",
-    "没",
-    "不",
-    "吗",
-    "呢",
-    "了",
-    "过",
-    "着"
-  ],
+  "_help": "The browser sometimes glues a highlighted word to its neighbours (我想, 我爱你, 那是, 都是). The app then cuts the highlighted word out so it can get its color. Real words that only contain a pronoun or 是 by chance go in 'keepTogether', so they are never cut.",
   "keepTogether": [
     "你好",
     "您好",
+    "你好吗",
+    "其他",
     "他人",
-    "我们",
-    "你们",
-    "他们",
-    "她们",
-    "它们"
+    "他乡",
+    "吉他",
+    "自我",
+    "忘我",
+    "但是",
+    "还是",
+    "還是",
+    "可是",
+    "于是",
+    "於是",
+    "是否",
+    "总是",
+    "總是",
+    "只是",
+    "正是",
+    "凡是",
+    "要是",
+    "硬是",
+    "倒是",
+    "老是",
+    "是非",
+    "要不是",
+    "不过是",
+    "不過是",
+    "算是",
+    "像是",
+    "若是",
+    "或是",
+    "便是",
+    "乃是",
+    "实是"
   ]
 }

@@ -20,9 +20,6 @@ export interface Category {
 }
 
 export interface SegmentationRules {
-  splitWords: Record<string, string[]>;
-  splitPrefixes: string[];
-  splitRemainders: string[];
   keepTogether: string[];
 }
 

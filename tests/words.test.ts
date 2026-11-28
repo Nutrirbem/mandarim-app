@@ -21,8 +21,16 @@ describe("segmentation (words, not single characters)", () => {
     expect(chineseWords("我也是")).toEqual(["我", "也", "是"]);
   });
 
-  it("does not break real words like 你好", () => {
+  it("does not break real words like 你好 or 但是", () => {
     expect(chineseWords("你好")).toEqual(["你好"]);
+    expect(chineseWords("但是我")).toContain("但是");
+  });
+
+  it("cuts pronouns and 是 out of any glued word", () => {
+    expect(chineseWords("我爱你")).toEqual(["我", "爱", "你"]);
+    expect(chineseWords("我想你了")).toEqual(["我", "想", "你", "了"]);
+    expect(chineseWords("那是我妈妈")).toEqual(["那", "是", "我", "妈妈"]);
+    expect(chineseWords("我知道")).toEqual(["我", "知道"]);
   });
 });
 
@@ -57,6 +65,11 @@ describe("highlighting", () => {
       ["我", "pronoun"],
       ["是", "toBe"],
     ]);
+  });
+
+  it("marks pronouns written in traditional characters", () => {
+    const words = analyzeLine("他們不是學生，我們是朋友");
+    expect(words.filter((w) => w.category).map((w) => w.text)).toEqual(["他們", "不是", "我們", "是"]);
   });
 
   it("does not mark words that only contain a pronoun", () => {

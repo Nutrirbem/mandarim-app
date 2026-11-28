@@ -3,18 +3,91 @@
   "enabled": true,
   "color": "#1f6feb",
   "colorDark": "#58a6ff",
-  "label": { "en": "Personal pronouns", "zh": "人称代词", "pinyin": "rénchēng dàicí" },
+  "label": {
+    "en": "Personal pronouns",
+    "zh": "人称代词",
+    "pinyin": "rénchēng dàicí"
+  },
   "words": [
-    { "word": "我", "en": "I, me" },
-    { "word": "你", "en": "you" },
-    { "word": "您", "en": "you (polite)" },
-    { "word": "他", "en": "he, him" },
-    { "word": "她", "en": "she, her" },
-    { "word": "它", "en": "it" },
-    { "word": "我们", "en": "we, us" },
-    { "word": "你们", "en": "you (plural)" },
-    { "word": "他们", "en": "they (male or mixed)" },
-    { "word": "她们", "en": "they (female)" },
-    { "word": "它们", "en": "they (things, animals)" }
+    {
+      "word": "我",
+      "en": "I, me"
+    },
+    {
+      "word": "你",
+      "en": "you"
+    },
+    {
+      "word": "您",
+      "en": "you (polite)"
+    },
+    {
+      "word": "他",
+      "en": "he, him"
+    },
+    {
+      "word": "她",
+      "en": "she, her"
+    },
+    {
+      "word": "它",
+      "en": "it"
+    },
+    {
+      "word": "我们",
+      "en": "we, us"
+    },
+    {
+      "word": "你们",
+      "en": "you (plural)"
+    },
+    {
+      "word": "他们",
+      "en": "they (male or mixed)"
+    },
+    {
+      "word": "她们",
+      "en": "they (female)"
+    },
+    {
+      "word": "它们",
+      "en": "they (things, animals)"
+    },
+    {
+      "word": "我們",
+      "en": "we, us (traditional characters)"
+    },
+    {
+      "word": "你們",
+      "en": "you (plural, traditional characters)"
+    },
+    {
+      "word": "他們",
+      "en": "they (traditional characters)"
+    },
+    {
+      "word": "她們",
+      "en": "they, female (traditional characters)"
+    },
+    {
+      "word": "它們",
+      "en": "they, things (traditional characters)"
+    },
+    {
+      "word": "妳",
+      "en": "you (female, traditional characters)"
+    },
+    {
+      "word": "妳們",
+      "en": "you (plural female, traditional characters)"
+    },
+    {
+      "word": "牠",
+      "en": "it (animal, traditional characters)"
+    },
+    {
+      "word": "牠們",
+      "en": "they (animals, traditional characters)"
+    }
   ]
 }
